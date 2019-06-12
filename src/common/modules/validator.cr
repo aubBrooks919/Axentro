@@ -19,11 +19,11 @@ module ::Sushi::Common::Validator
     true
   end
 
-  def valid_amount?(amount : String) : Bool
+  def valid_amount?(amount : String, message : String = "") : Bool
     amount_decimal = BigDecimal.new(amount)
 
     if BigDecimal.new(Int64::MAX, Denomination::SCALE_DECIMAL) < amount_decimal || 0 > amount_decimal
-      raise "the amount is out of range"
+      raise message + "the amount is out of range"
     end
 
     true
