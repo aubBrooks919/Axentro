@@ -149,10 +149,4 @@ module ::Axentro::Core
       @@instance ||= SlowTransactionPool.new
     end
   end
-
-  class FastTransactionPool < TransactionPool
-    def self.setup
-      @@instance ||= FastTransactionPool.new
-    end
-  end
 end
